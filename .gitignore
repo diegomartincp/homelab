@@ -1,0 +1,8 @@
+nginx-global/nginx/certbot/conf/live/
+nginx-global/nginx/certbot/conf/archive/
+nginx-global/nginx/certbot/conf/renewal/
+**/*.pem
+**/*.key
+nginx-proxy-manager/data
+nginx-proxy-manager/letsencrypt
+n8n-sqlite/n8n_data/

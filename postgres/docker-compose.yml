@@ -1,0 +1,20 @@
+services:
+  postgres:
+    image: postgres:latest
+    restart: always
+    environment:
+      POSTGRES_PASSWORD: S3cret
+      PGDATA: /var/lib/postgresql/data
+      LANG: en_US.utf8
+      # Puedes añadir otras variables de entorno si necesitas
+    volumes:
+      - C:/Users/campo/Documents/Docker bindings/postgres:/var/lib/postgresql/data:rw
+    ports:
+      - "5432:5432"
+    hostname: d1a6fe8e687c
+    networks:
+      - proxy-network
+
+networks:
+  proxy-network:
+    external: true

@@ -1,0 +1,23 @@
+services:
+  n8n:
+    image: n8nio/n8n:latest
+    container_name: n8n-local
+    restart: always
+    ports:
+      - "5678:5678"
+    environment:
+      - N8N_BASIC_AUTH_ACTIVE=true     # Opcional: activa usuario/contraseña
+      - N8N_BASIC_AUTH_USER=admin      # Cambia el usuario (seguridad)
+      - N8N_BASIC_AUTH_PASSWORD=Subi7123@ # Cambia la contraseña
+      - N8N_HOST=n8n.diegozn6.loseyourip.com  # Cambia por tu subdominio real
+      - N8N_PORT=5678
+      - WEBHOOK_URL=https://n8n.diegozn6.loseyourip.com/ # Requerido para SSL detrás de proxy
+      - N8N_PROTOCOL=https             # Solo si accedes detrás de proxy HTTPS
+    volumes:
+      - ./n8n_data:/home/node/.n8n
+    networks:
+      - proxy-network
+
+networks:
+  proxy-network:
+    external: true
